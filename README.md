@@ -6,7 +6,7 @@ AI collapsed the "productive struggle" that used to teach junior associates
 judgment: they now review polished output they lack the expertise to evaluate.
 Redline rebuilds that learning loop synthetically. Associates review
 AI-drafted deal documents **seeded with plausible-but-wrong errors** — under
-realistic deadlines, against a real data room — and get partner-grade feedback
+realistic deadlines, against a real deal file — and get partner-grade feedback
 on every call they make, including the things they marked up that were fine
 all along.
 
@@ -19,7 +19,7 @@ no backend, no accounts, no data leaves the machine.
 
 1. **Inbox.** An assignment from a senior associate: opposing counsel's
    AI-drafted SPA indemnification article needs a markup by 2pm.
-2. **Workspace.** The draft, clause by clause, next to the data room (term
+2. **Workspace.** The draft, clause by clause, next to the deal file (term
    sheet + diligence memo). Five of the ten provisions are seeded with
    defects — a survival period that quietly runs from signing, a fraud
    carve-out missing from the cap, tax reps dropped from the fundamental-reps
@@ -66,7 +66,7 @@ The build is fully static (`dist/`), so any static host works:
 
 ```
 src/
-  data/projectFalcon.ts   ← ALL content: emails, data room, both rounds,
+  data/projectFalcon.ts   ← ALL content: emails, deal file, both rounds,
                             every seeded error + partner explanation.
                             Adding a new exercise = adding data here.
   lib/scoring.ts          ← verification score (severity-weighted catches,

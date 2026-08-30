@@ -1,17 +1,12 @@
 export function Landing(props: { onEnter: () => void }) {
   return (
     <div className="landing">
-      <p className="landing-kicker">A flight simulator for legal judgment</p>
       <h1 className="landing-title">
-        AI made drafting free.
-        <br />
-        We make judgment measurable.
+        A flight simulator for legal judgment
       </h1>
       <p className="landing-sub">
-        Redline trains the one skill the AI era demands of junior lawyers:
-        telling <em>plausible</em> from <em>correct</em>. You'll review
-        AI-drafted deal documents seeded with the errors that survive a
-        careless read — under real deadlines, against a real data room —
+        You'll review AI-drafted deal documents seeded with the errors that survive a
+        careless read — under real deadlines, against a real deal file —
         and get partner-grade feedback on every call you make.
       </p>
       <div className="landing-steps">

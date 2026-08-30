@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Clause, Flag, Round } from "../types";
-import { DATA_ROOM } from "../data/projectFalcon";
+import { DEAL_FILE } from "../data/projectFalcon";
 
 const MIN_COMMENT = 10;
 
@@ -44,7 +44,9 @@ export function Workspace(props: {
             <strong>Your task:</strong> flag each provision you'd raise with the
             senior associate, with the one-line comment you'd actually send.
             Provisions you leave alone are a call too — over-lawyering costs
-            credibility and is scored. Everything you need is in the data room →
+            credibility and is scored. Every answer is in the{" "}
+            <strong>deal file</strong> on the right → the executed term sheet
+            and the diligence memo.
           </div>
           {round.clauses.map((c) => (
             <ClauseCard
@@ -174,15 +176,21 @@ function ClauseCard(props: {
 }
 
 function SidePanel(props: { flags: Flag[]; clauses: Clause[] }) {
-  const [tab, setTab] = useState<string>(DATA_ROOM[0].id);
+  const [tab, setTab] = useState<string>(DEAL_FILE[0].id);
   const tabs = [
-    ...DATA_ROOM.map((d) => ({ id: d.id, label: d.id === "term-sheet" ? "Term sheet" : "Diligence memo" })),
-    { id: "markup", label: `Markup (${props.flags.length})` },
+    ...DEAL_FILE.map((d) => ({ id: d.id, label: d.tabLabel })),
+    { id: "markup", label: `Your markup (${props.flags.length})` },
   ];
-  const doc = DATA_ROOM.find((d) => d.id === tab);
+  const doc = DEAL_FILE.find((d) => d.id === tab);
 
   return (
     <aside className="side-panel card">
+      <div className="panel-head">
+        <h3 className="panel-title">Deal file</h3>
+        <p className="panel-hint">
+          The deal you actually struck, plus what diligence turned up.
+        </p>
+      </div>
       <div className="tabs" role="tablist">
         {tabs.map((t) => (
           <button

@@ -122,7 +122,7 @@ export function Feedback(props: { state: GameState; onContinue: () => void }) {
           </>
         ) : (
           <p className="muted">
-            Review complete. Every miss above traces to a source document you can open in the workspace's data room.
+            Review complete. Every miss above traces to a source document you can open in the workspace's deal file.
           </p>
         )}
       </div>

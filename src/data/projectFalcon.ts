@@ -1,14 +1,20 @@
-import type { DataRoomDoc, Email, Round } from "../types";
+import type { DealFileDoc, Email, Round } from "../types";
 
 /**
  * Project Falcon — a simulated $40M private-target acquisition.
  * Everything the associate needs to catch every seeded error lives in the
- * data room below. The training design rule: no error is catchable by
+ * deal file below. The training design rule: no error is catchable by
  * memorized doctrine alone — each one requires checking a source document.
+ *
+ * Naming note: this is the *deal file* (our own term sheet and work product),
+ * not the *data room* (the target's disclosure repository). The only place
+ * "Data Room" appears as a term of art is § 8.11 in Round 2, where the
+ * anti-sandbagging trap turns the buyer's own diligence into a defense.
  */
 
-export const TERM_SHEET: DataRoomDoc = {
+export const TERM_SHEET: DealFileDoc = {
   id: "term-sheet",
+  tabLabel: "Term sheet",
   title: "Executed Term Sheet",
   subtitle: "Project Falcon · Falcon Holdings, LLC / Meridian Industrial Coatings, Inc. · May 4, 2026",
   sections: [
@@ -68,8 +74,9 @@ export const TERM_SHEET: DataRoomDoc = {
   ],
 };
 
-export const DILIGENCE_MEMO: DataRoomDoc = {
+export const DILIGENCE_MEMO: DealFileDoc = {
   id: "diligence-memo",
+  tabLabel: "Diligence memo",
   title: "Diligence Memorandum — Key Findings",
   subtitle: "Project Falcon · Prepared by the deal team · June 18, 2026 · Privileged & Confidential",
   sections: [
@@ -105,7 +112,7 @@ export const DILIGENCE_MEMO: DataRoomDoc = {
   ],
 };
 
-export const DATA_ROOM: DataRoomDoc[] = [TERM_SHEET, DILIGENCE_MEMO];
+export const DEAL_FILE: DealFileDoc[] = [TERM_SHEET, DILIGENCE_MEMO];
 
 /* ------------------------------------------------------------------ */
 /* Round 1 — Seller's counsel's first draft of Article VIII.           */
@@ -400,9 +407,9 @@ export const EMAIL_ROUND_1: Email = {
   time: "Today, 9:12 AM",
   subject: "Project Falcon — SPA indemnity markup needed by 2pm",
   body: [
-    "The client call moved up to 2:30 today. Whitfield & Crane's AI tooling produced a first draft of the Article VIII indemnification package overnight — it reads clean, which is exactly why I want real eyes on it.",
-    "Please turn a markup by 2:00. Flag anything you'd raise with me before this goes to David [the partner]. For every flag, give me the one-line comment you'd actually put in the draft — I don't have time to decode highlighting.",
-    "The executed term sheet and our diligence memo are in the data room. Check the draft against the deal we actually struck, not against what sounds right. Two things to remember: (1) the errors that hurt us are the ones that look market, and (2) marking up things that are fine costs us credibility with the other side — and with David.",
+    "The client call moved up to 2:30 today. Whitfield & Crane's AI tooling produced a first draft of the Article VIII indemnification package overnight.",
+    "Please turn a markup by 2:00. Flag anything you'd raise with me before this goes to David [the partner]. For every flag, give me the one-line comment you'd actually put in the draft.",
+    "The executed term sheet and our diligence memo are in the deal file, alongside the draft. Check the draft against the deal.",
     "— S",
   ],
   opensRound: "falcon-r1",
@@ -416,7 +423,7 @@ export const EMAIL_ROUND_2: Email = {
   subject: "Falcon — W&C turned the draft at 11pm. Before the 9:30 call…",
   body: [
     "Whitfield & Crane sent revised pages just after 11 last night — cover email says they've “accepted Buyer's principal comments.” I've seen this movie. Before the 9:30 negotiation call, tell me what they actually gave us and what they took back.",
-    "Re-read every changed page in full — don't just check whether our comments were taken. And look hard at anything new: sections that weren't there before don't appear out of generosity.",
+    "Re-read every changed page in full. And look hard at anything new.",
     "Same drill: flag it, and give me the comment you'd send. You have until 9:00.",
     "— S",
   ],
@@ -431,8 +438,7 @@ export const EMAIL_WRAP: Email = {
   subject: "Falcon — good work today",
   body: [
     "Sarah walked me through your two turns of Article VIII. Your verification record from both rounds is on your dashboard, benchmarked against your class.",
-    "One thing to sit with: every error seeded into those drafts was invisible to doctrine and visible against the documents. That's the job now. The drafting is free; the judgment is what we bill for.",
-    "Project Beacon kicks off Monday — a credit agreement this time. The errors get subtler from here.",
+    "Project Beacon kicks off Monday — a credit agreement this time.",
     "— D",
   ],
 };

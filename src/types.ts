@@ -28,8 +28,10 @@ export interface DocSection {
   body: string[];
 }
 
-export interface DataRoomDoc {
+export interface DealFileDoc {
   id: string;
+  /** Label for this document's tab in the workspace deal-file panel */
+  tabLabel: string;
   title: string;
   subtitle: string;
   sections: DocSection[];
